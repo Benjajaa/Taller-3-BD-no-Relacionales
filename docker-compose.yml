@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  timescaledb:
+    image: timescale/timescaledb:latest-pg14
+    container_name: taller3_db
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=secreto
+      - POSTGRES_DB=ventas_olap
+    ports:
+      - "5435:5432"
+    volumes:
+      - timescale_data:/var/lib/postgresql/data
+
+volumes:
+  timescale_data:
